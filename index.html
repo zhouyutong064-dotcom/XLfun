@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupang 腰挂风扇市场分析报告</title>
+  <style>
+    :root{
+      --bg:#f5f7fa;
+      --panel:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --soft:#f8fafc;
+      --accent:#111827;
+      --accent2:#334155;
+      --blue:#2563eb;
+      --blue-soft:#dbeafe;
+      --green:#059669;
+      --green-soft:#d1fae5;
+      --orange:#d97706;
+      --orange-soft:#ffedd5;
+      --purple:#7c3aed;
+      --purple-soft:#ede9fe;
+      --shadow:0 12px 34px rgba(15,23,42,.07);
+      --radius:20px;
+      --radius-sm:14px;
+      --max:1440px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, #ffffff 0, #f5f7fa 45%),
+        linear-gradient(180deg,#f8fafc 0%,#f5f7fa 100%);
+      line-height:1.7;
+    }
+    .shell{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:22px 24px 60px;
+    }
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter: blur(12px);
+      background:rgba(245,247,250,.82);
+      border-bottom:1px solid rgba(226,232,240,.8);
+    }
+    .topbar-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 24px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .brand-mark{
+      width:36px;height:36px;border-radius:12px;
+      background:linear-gradient(135deg,#111827,#475569);
+      box-shadow:var(--shadow);
+    }
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      line-height:1.2;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-size:13px;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.75);
+      transition:.2s ease;
+    }
+    .nav a:hover,.nav a.active{
+      color:#fff;
+      background:var(--accent);
+      border-color:var(--accent);
+    }
+
+    .hero{
+      margin-top:18px;
+      padding:28px;
+      border-radius:28px;
+      background:linear-gradient(135deg,#ffffff 0%,#f8fafc 60%,#eef2f7 100%);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+      min-height:320px;
+    }
+    .hero h2{
+      margin:0 0 10px;
+      font-size:34px;
+      line-height:1.18;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0 0 10px;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .hero-kpis{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      align-content:start;
+    }
+    .kpi{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      min-height:120px;
+    }
+    .kpi .label{font-size:12px;color:var(--muted);margin-bottom:8px}
+    .kpi .value{font-size:30px;font-weight:700;line-height:1.15}
+    .kpi .desc{font-size:12px;color:var(--muted);margin-top:8px}
+    .tag-row{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;
+    }
+    .tag{
+      padding:7px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      font-size:12px;
+      color:var(--accent2);
+    }
+
+    .slide{
+      margin-top:22px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .slide-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      padding:24px 26px 0;
+    }
+    .slide-head h3{
+      margin:0;
+      font-size:24px;
+      line-height:1.2;
+    }
+    .slide-head p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .slide-body{
+      padding:22px 26px 26px;
+    }
+
+    .grid-2,.grid-3,.grid-4{
+      display:grid;
+      gap:16px;
+    }
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .panel{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+    }
+    .panel.soft{background:var(--soft)}
+    .panel h4{
+      margin:0 0 10px;
+      font-size:16px;
+    }
+    .panel p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .mini{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .mini h5{
+      margin:0 0 8px;
+      font-size:14px;
+    }
+
+    .bars{display:grid;gap:12px}
+    .bar-row{
+      display:grid;
+      grid-template-columns:210px minmax(0,1fr) 78px;
+      gap:12px;
+      align-items:center;
+      font-size:13px;
+    }
+    .track{
+      height:12px;
+      background:#edf2f7;
+      border-radius:999px;
+      overflow:hidden;
+      position:relative;
+    }
+    .fill{
+      height:100%;
+      border-radius:999px;
+      background:linear-gradient(90deg,#111827,#475569);
+    }
+    .fill.blue{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+    .fill.green{background:linear-gradient(90deg,#059669,#34d399)}
+    .fill.orange{background:linear-gradient(90deg,#d97706,#fb923c)}
+    .fill.purple{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+    .fill.gray{background:linear-gradient(90deg,#334155,#94a3b8)}
+
+    .ring-wrap{
+      display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+    }
+    .ring{
+      width:220px;height:220px;border-radius:50%;
+      position:relative;flex:none;
+      background:conic-gradient(#111827 0 72.5%, #93c5fd 72.5% 100%);
+    }
+    .ring.price{
+      background:conic-gradient(#fb923c 0 28.6%, #111827 28.6% 85.7%, #a78bfa 85.7% 100%);
+    }
+    .ring.feature{
+      background:conic-gradient(#111827 0 68%, #bfdbfe 68% 100%);
+    }
+    .ring::after{
+      content:"";
+      position:absolute; inset:28px;
+      border-radius:50%;
+      background:#fff;
+      box-shadow:inset 0 0 0 1px var(--line);
+    }
+    .ring-center{
+      position:absolute; inset:0; z-index:2;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      text-align:center;
+    }
+    .ring-center .big{font-size:28px;font-weight:700;line-height:1.1}
+    .ring-center .small{font-size:12px;color:var(--muted)}
+    .legend{
+      display:grid; gap:10px; min-width:280px;
+    }
+    .legend-item{display:flex;align-items:center;gap:10px;font-size:14px}
+    .dot{width:12px;height:12px;border-radius:50%}
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:13px;
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+    }
+    th,td{
+      border:1px solid var(--line);
+      padding:10px 9px;
+      vertical-align:top;
+      text-align:left;
+    }
+    th{background:#f8fafc;color:#0f172a}
+    .small{font-size:12px;color:var(--muted)}
+    .highlight{color:#b91c1c;font-weight:700}
+
+    details{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      overflow:hidden;
+    }
+    details + details{margin-top:12px}
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding:16px 18px;
+      font-weight:700;
+      background:#fafcff;
+    }
+    summary::-webkit-details-marker{display:none}
+    .details-body{
+      padding:0 18px 18px;
+    }
+
+    .score{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    .score .pill{
+      font-size:12px;
+      border-radius:999px;
+      padding:6px 10px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--accent2);
+    }
+
+    .footer-note{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+    }
+    .top-btn{
+      position:fixed; right:22px; bottom:20px;
+      text-decoration:none;
+      background:#111827; color:#fff;
+      padding:12px 14px; border-radius:999px;
+      font-size:13px; box-shadow:var(--shadow);
+    }
+
+    @media (max-width:1200px){
+      .hero{grid-template-columns:1fr}
+      .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:900px){
+      .topbar-inner{display:block}
+      .nav{margin-top:12px}
+      .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+      .bar-row{grid-template-columns:1fr}
+      .shell{padding:16px 14px 44px}
+      .slide-head,.slide-body{padding-left:16px;padding-right:16px}
+      .hero{padding:20px}
+      .hero h2{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" id="top">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>Coupang 腰挂风扇市场分析报告</h1>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#s0">总览</a>
+        <a href="#s1">市场</a>
+        <a href="#s2">参数</a>
+        <a href="#s3">竞品</a>
+        <a href="#s4">痛点</a>
+        <a href="#s5">sku策略</a>
+        <a href="#s6">偏好</a>
+        <a href="#s7">机会</a>
+        <a href="#s8">结论</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="shell">
+    <section class="hero" id="s0">
+      <div>
+        <h2>韩国 Coupang 腰挂风扇市场<br/>
+        核心数据与切入策略</h2>
+        <p>基于 60 个热销样本的深度分析，聚焦功能、价格、参数、消费者需求四大核心维度</p>
+        <div class="tag-row">
+          <div class="tag">便携穿戴</div>
+          <div class="tag">续航/风速</div>
+          <div class="tag">中价功能带</div>
+          <div class="tag">多档位</div>
+        </div>
+      </div>
+      <div class="hero-kpis">
+        <div class="kpi">
+          <div class="label">观察样本</div>
+          <div class="value">60</div>
+          <div class="desc">来自三类 Top20 可见竞争商品</div>
+        </div>
+        <div class="kpi">
+          <div class="label">主流款式</div>
+          <div class="value">双出风口</div>
+          <div class="desc">样本占比 72.5%</div>
+        </div>
+        <div class="kpi">
+          <div class="label">最佳切入价带</div>
+          <div class="value">₩29,900–₩39,900</div>
+          <div class="desc">中段功能型价格机会带</div>
+        </div>
+        <div class="kpi">
+          <div class="label">核心参数</div>
+          <div class="value">4000mAh / 3档</div>
+          <div class="desc">必须达标，避免参数短板</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s1">
+      <div class="slide-head">
+        <div>
+          <h3>一、市场整体分析</h3>
+          <p>关键词入口、款式结构、功能方向、价格带分布</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="panel">
+            <h4>关键词热度结构</h4>
+            <div class="bars">
+              <div class="bar-row"><div>허리걸이 선풍기</div><div class="track"><div class="fill" style="width:100%"></div></div><div>68.25万</div></div>
+              <div class="bar-row"><div>휴대용 선풍기</div><div class="track"><div class="fill gray" style="width:95%"></div></div><div>64.84万</div></div>
+              <div class="bar-row"><div>착용형 선풍기</div><div class="track"><div class="fill blue" style="width:72%"></div></div><div>49.14万</div></div>
+              <div class="bar-row"><div>무선 허리 선풍기</div><div class="track"><div class="fill green" style="width:45%"></div></div><div>30.71万</div></div>
+            </div>
+            <p class="small" style="margin-top:12px;">结论：泛词承接大盘流量，细分类词承接转化需求，说明韩国腰挂风扇市场先“找类目”，再“找功能/参数”。</p>
+          </div>
+
+          <div class="panel">
+            <h4>核心关键词明细</h4>
+            <table>
+              <tr><th>关键词</th><th>中文含义</th><th>搜索量</th><th>平均价格</th></tr>
+              <tr><td>허리걸이 선풍기</td><td>腰挂风扇</td><td>68.25万</td><td>₩32,689</td></tr>
+              <tr><td>휴대용 선풍기</td><td>便携风扇</td><td>64.84万</td><td>₩28,756</td></tr>
+              <tr><td>착용형 선풍기</td><td>穿戴式风扇</td><td>49.14万</td><td>₩34,218</td></tr>
+              <tr><td>무선 허리 선풍기</td><td>无线腰挂风扇</td><td>30.71万</td><td>₩36,892</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <h4>款式结构总览</h4>
+            <div class="ring-wrap">
+              <div class="ring">
+                <div class="ring-center">
+                  <div class="big">60</div>
+                  <div class="small">观察样本</div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-item"><span class="dot" style="background:#111827"></span>双出风口腰挂：43（72.5%）</div>
+                <div class="legend-item"><span class="dot" style="background:#93c5fd"></span>单出风口/手持+腰挂：17（27.5%）</div>
+                <div class="legend-item"><span class="dot" style="background:#e2e8f0"></span>桌面/挂脖二合一：当前样本非主导</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>市场款式全景判断</h4>
+            <table>
+              <tr><th>款式类别</th><th>占比/状态</th><th>结论</th></tr>
+              <tr><td>双出风口腰挂</td><td>72.5%</td><td><strong>主流核心款</strong>，功能型竞争集中</td></tr>
+              <tr><td>单出风口/手持+腰挂</td><td>27.5%</td><td><strong>稳定需求型</strong>，便携与多场景导向明显</td></tr>
+              <tr><td>桌面/挂脖二合一</td><td>未显著出现</td><td>非当前样本主流</td></tr>
+              <tr><td>折叠/伸缩款</td><td>细分机会</td><td>存在需求，但未成为绝对主战场</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="panel soft">
+            <h4>功能方向</h4>
+            <p><strong>双出风口：</strong>多档位风速、长续航、静音、可拆洗滤网。</p>
+            <p><strong>单出风口：</strong>轻量化、便携、USB快充、多场景使用。</p>
+          </div>
+          <div class="panel soft">
+            <h4>设计元素</h4>
+            <p>基础色为核心：黑、白、蓝最强；轻量化机身（＜300g）、可调节腰带是爆款共性设计。</p>
+          </div>
+          <div class="panel soft">
+            <h4>卖点共性</h4>
+            <p>静音、长续航、多档位、轻量化、USB快充、可拆洗、多场景使用是爆款共性语言。</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <h4>价格带结构</h4>
+            <div class="ring-wrap">
+              <div class="ring price">
+                <div class="ring-center">
+                  <div class="big">中价带</div>
+                  <div class="small">85.7% 主导</div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-item"><span class="dot" style="background:#fb923c"></span>低价带 &lt; ₩25,000：28.6%</div>
+                <div class="legend-item"><span class="dot" style="background:#111827"></span>中价带 ₩25,000–₩49,900：85.7%</div>
+                <div class="legend-item"><span class="dot" style="background:#a78bfa"></span>高价带 ≥ ₩50,000：14.3%</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h4>价格带结论</h4>
+            <table>
+              <tr><th>价格带</th><th>典型赛道</th><th>判断</th></tr>
+              <tr><td>低价带</td><td>基础款（2000mAh/2档）</td><td>走量强，但利润薄、参数短板明显</td></tr>
+              <tr><td>中价带</td><td>4000-6000mAh/3-5档主流成交区</td><td><strong>最适合切入</strong></td></tr>
+              <tr><td>高价带</td><td>品牌、高续航（10000mAh+）、智能控温</td><td>适合品牌，不适合白牌硬打</td></tr>
+            </table>
+            <p style="margin-top:10px;"><strong>价格空白机会带：</strong><span class="highlight">₩29,900–₩39,900</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s2">
+      <div class="slide-head">
+        <div>
+          <h3>二、核心参数体系与热销配置</h3>
+          <p>电池容量、风速档位、重量、续航四套核心参数；4000mAh/3档为最核心配置</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="panel">
+            <h4>平台主流参数表达方式</h4>
+            <p>Coupang 腰挂风扇主流参数表达核心为 <strong>电池容量（mAh）+ 风速档位 + 重量（g）+ 续航（시간）</strong> 四套体系；品牌款额外标注 <strong>充电时间、噪音值（dB）</strong> 等进阶参数。</p>
+            <p class="small" style="margin-top:10px;">运营要求：上架时必须完整标注核心四参数，进阶参数可选补充，否则转化易受影响。</p>
+          </div>
+
+          <div class="panel">
+            <h4>热销参数层级</h4>
+            <div class="bars">
+              <div class="bar-row"><div>4000mAh</div><div class="track"><div class="fill" style="width:100%"></div></div><div>TOP1</div></div>
+              <div class="bar-row"><div>3档风速</div><div class="track"><div class="fill blue" style="width:95%"></div></div><div>TOP1</div></div>
+              <div class="bar-row"><div>6000mAh</div><div class="track"><div class="fill green" style="width:78%"></div></div><div>TOP2</div></div>
+              <div class="bar-row"><div>5档风速</div><div class="track"><div class="fill orange" style="width:65%"></div></div><div>TOP2</div></div>
+              <div class="bar-row"><div>10000mAh+</div><div class="track"><div class="fill purple" style="width:30%"></div></div><div>长尾</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <h4>运营型标准参数对照表</h4>
+          <table>
+            <tr><th>配置等级</th><th>电池容量</th><th>风速档位</th><th>重量（g）</th><th>续航（小时）</th><th>充电时间（小时）</th><th>噪音值（dB）</th></tr>
+            <tr><td>基础款</td><td>2000mAh</td><td>2档</td><td>200-250</td><td>4-6</td><td>2-3</td><td>45-50</td></tr>
+            <tr><td>主流款</td><td>4000mAh</td><td>3档</td><td>250-300</td><td>8-12</td><td>3-4</td><td>40-45</td></tr>
+            <tr><td>升级款</td><td>6000mAh</td><td>5档</td><td>300-350</td><td>12-18</td><td>4-5</td><td>35-40</td></tr>
+            <tr><td>高端款</td><td>10000mAh+</td><td>5档+智能</td><td>350-400</td><td>20+</td><td>5-6</td><td>30-35</td></tr>
+          </table>
+          <p class="small" style="margin-top:10px;">说明：续航、充电时间、噪音值为运营估算区间，用于备货和详情页表达，不替代具体产品实测。</p>
+        </div>
+
+        <div class="grid-3" style="margin-top:16px;">
+          <div class="panel soft">
+            <h4>主销配置</h4>
+            <p><strong>4000mAh / 3档</strong> 是最核心的销量支点，应作为库存与广告投放的核心配置。</p>
+          </div>
+          <div class="panel soft">
+            <h4>第二梯队</h4>
+            <p><strong>6000mAh / 5档</strong> 有稳定需求，但整体弱于 4000mAh/3档，适合标准配比备货。</p>
+          </div>
+          <div class="panel soft">
+            <h4>长尾风险</h4>
+            <p><strong>10000mAh+</strong> 适合作为利润补充配置，不适合前期压深库存。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s3">
+      <div class="slide-head">
+        <div>
+          <h3>三、热销竞品深度分析</h3>
+          <p>聚焦热销款式、参数、功能组合、价格与评价沉淀</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel">
+          <h4>竞品核心信息拆解</h4>
+          <table>
+            <tr><th>参考商品</th><th>款式/核心参数</th><th>材质/卖点</th><th>价格</th><th>评价量</th><th>近30天购买</th><th>判断</th></tr>
+            <tr><td>BLUEDOT</td><td>双出风口 / 4000mAh/3档</td><td>轻量化、静音、可拆洗滤网</td><td>₩39,800</td><td>1,256</td><td>300+</td><td>功能溢价型中高客单</td></tr>
+            <tr><td>GreenFan 8009</td><td>双出风口 / 2000mAh/2档</td><td>基础款、轻量化、USB快充</td><td>₩19,990</td><td>18,799</td><td>5,000+</td><td>超强性价比爆量款</td></tr>
+            <tr><td>휴대쿨</td><td>单出风口 / 4000mAh/3档</td><td>手持+腰挂、多场景、基础色</td><td>₩29,900</td><td>2,189</td><td>—</td><td>中低价基础功能款</td></tr>
+            <tr><td>AirCool Signature</td><td>双出风口 / 6000mAh/5档 + 收纳袋</td><td>长续航、静音、礼品化附加件</td><td>₩49,800</td><td>15,909</td><td>4,500+</td><td>高转化主流标杆</td></tr>
+            <tr><td>BaseWind</td><td>双出风口 / 4000mAh/3档</td><td>速充、轻量化、基础款</td><td>₩24,990</td><td>19,235</td><td>800+</td><td>低价大盘稳定款</td></tr>
+            <tr><td>AirCool Smart</td><td>双出风口 / 10000mAh/5档 + 智能控温</td><td>超长续航、智能调速、礼品化</td><td>₩59,800</td><td>575</td><td>200+</td><td>高客单测试型新品</td></tr>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <h4>配置组合单价结构</h4>
+            <div class="bars">
+              <div class="bar-row"><div>2000mAh/2档</div><div class="track"><div class="fill purple" style="width:100%"></div></div><div>₩15k–20k</div></div>
+              <div class="bar-row"><div>4000mAh/3档</div><div class="track"><div class="fill orange" style="width:75%"></div></div><div>₩25k–35k</div></div>
+              <div class="bar-row"><div>6000mAh/5档</div><div class="track"><div class="fill green" style="width:60%"></div></div><div>₩35k–45k</div></div>
+              <div class="bar-row"><div>10000mAh+</div><div class="track"><div class="fill" style="width:30%"></div></div><div>₩50k–60k</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h4>配置模式结论</h4>
+            <table>
+              <tr><th>配置模式</th><th>结论</th></tr>
+              <tr><td>2000mAh/2档</td><td>走量核心，但利润低、参数竞争力弱</td></tr>
+              <tr><td>4000mAh/3档</td><td>白牌功能型切入的稳妥结构</td></tr>
+              <tr><td>6000mAh/5档</td><td>兼顾利润与转化，适合中段功能升级</td></tr>
+              <tr><td>10000mAh+</td><td><strong>高利润但受众窄</strong>，适合后期补充</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s4">
+      <div class="slide-head">
+        <div>
+          <h3>四、韩国消费者痛点挖掘</h3>
+          <p>基于标题高频词、参数结构、功能配置的逆向推导</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="panel soft" style="margin-bottom:16px;">
+          <p><strong>说明：</strong>当前商品页评论与 QA 无法完整稳定抓取，因此以下不是逐条差评统计，而是基于市场可见卖点结构反推的高频问题域。</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h4>TOP5 核心痛点优先级</h4>
+            <div class="bars">
+              <div class="bar-row"><div>续航虚标</div><div class="track"><div class="fill" style="width:100%"></div></div><div>TOP1</div></div>
+              <div class="bar-row"><div>噪音大</div><div class="track"><div class="fill blue" style="width:92%"></div></div><div>TOP2</div></div>
+              <div class="bar-row"><div>风速不足</div><div class="track"><div class="fill orange" style="width:86%"></div></div><div>TOP3</div></div>
+              <div class="bar-row"><div>重量大/佩戴勒腰</div><div class="track"><div class="fill green" style="width:80%"></div></div><div>TOP4</div></div>
+              <div class="bar-row"><div>充电慢/电池不耐用</div><div class="track"><div class="fill purple" style="width:72%"></div></div><div>TOP5</div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>痛点对应优化方向</h4>
+            <table>
+              <tr><th>痛点</th><th>优化方向</th></tr>
+              <tr><td>续航虚标</td><td>详情页标注实测续航，附测试视频/截图</td></tr>
+              <tr><td>噪音大</td><td>升级电机、优化风道，标注具体噪音值（dB）</td></tr>
+              <tr><td>风速不足</td><td>升级扇叶/电机，明确标注各档位风速（m/s）</td></tr>
+              <tr><td>重量大/勒腰</td><td>轻量化机身、加宽/透气腰带设计</td></tr>
+              <tr><td>充电慢/电池不耐用</td><td>采用快充方案、标注电池循环次数</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <details open>
+          <summary>按维度展开查看完整痛点逻辑</summary>
+          <div class="details-body">
+            <table>
+              <tr><th>维度</th><th>高频痛点（推导）</th><th>推导依据</th><th>产品优化方向</th></tr>
+              <tr><td>参数痛点</td><td>续航虚标、风速不足、充电慢</td><td>几乎所有热销款都重复强调“实测续航/快充/大风量”</td><td>参数实测化，详情页附证据</td></tr>
+              <tr><td>体验痛点</td><td>噪音大、重量大、勒腰、风量不均</td><td>标题高频出现“静音/轻量化/透气腰带/均匀出风”</td><td>升级电机、轻量化机身、加宽腰带</td></tr>
+              <tr><td>品质痛点</td><td>电池不耐用、扇叶易断、按键失灵</td><td>多件装复购与耐用性高度相关</td><td>增强工艺说明与测试证据</td></tr>
+              <tr><td>场景痛点</td><td>户外使用易掉、续航不够、充电不便</td><td>“户外专用/长续航/快充”反复出现</td><td>加固卡扣、高容量电池、快充配置</td></tr>
+              <tr><td>其他痛点</td><td>包装简陋、功能宣传不清、色差/异味风险</td><td>中高价款常带附加包装，说明感知包装仍影响决策</td><td>低价极简包装，中高价适度质感升级</td></tr>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="slide" id="s5">
+      <div class="slide-head">
+        <div>
+          <h3>五、可售卖SKU组合策略</h3>
+          <p>最优组合、定价公式、利润逻辑与备货比例</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="panel">
+            <h4>A 走量基础款</h4>
+            <p><strong>4000mAh / 3档</strong></p>
+            <p>双出风口 + 轻量化（280g） + 基础色（黑/白/蓝）</p>
+            <p><strong>建议售价：</strong>₩29,900–₩34,900</p>
+            <p class="small">卖点：静音、快充、8-12小时续航、可拆洗滤网</p>
+          </div>
+          <div class="panel">
+            <h4>B 功能升级款</h4>
+            <p><strong>6000mAh / 5档</strong></p>
+            <p>双出风口 + 静音电机 + 加宽腰带</p>
+            <p><strong>建议售价：</strong>₩39,900–₩44,900</p>
+            <p class="small">卖点：12-18小时续航、智能调速、多场景使用</p>
+          </div>
+          <div class="panel">
+            <h4>C 高端利润款</h4>
+            <p><strong>10000mAh / 5档+智能</strong></p>
+            <p>双出风口 + 智能控温 + 收纳袋</p>
+            <p><strong>建议售价：</strong>₩49,900–₩59,900</p>
+            <p class="small">卖点：20+小时续航、智能调速、礼品级包装</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <h4>定价公式</h4>
+            <p style="font-size:20px;font-weight:700;margin:8px 0 10px;">售价 =（单机到岸成本 + 包装成本 + 平台履约成本）÷（1 - 目标毛利率）</p>
+            <div class="score">
+              <span class="pill">走量基础款：28%–35%</span>
+              <span class="pill">功能升级款：35%–45%</span>
+              <span class="pill">高端利润款：40%+</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>定价逻辑结论</h4>
+            <table>
+              <tr><th>产品类型</th><th>建议逻辑</th></tr>
+              <tr><td>走量基础款</td><td>价格必须卡在中段性价比带，优先冲量和评价沉淀</td></tr>
+              <tr><td>功能升级款</td><td>绑定长续航、静音、加宽腰带等明确功能</td></tr>
+              <tr><td>高端利润款</td><td>可测试更高客单，但必须给足卖点与视觉证据</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <h4>配置备货比例</h4>
+            <div class="bars">
+              <div class="bar-row"><div>4000mAh/3档</div><div class="track"><div class="fill" style="width:50%"></div></div><div>50%</div></div>
+              <div class="bar-row"><div>6000mAh/5档</div><div class="track"><div class="fill blue" style="width:30%"></div></div><div>30%</div></div>
+              <div class="bar-row"><div>2000mAh/2档</div><div class="track"><div class="fill orange" style="width:15%"></div></div><div>15%</div></div>
+              <div class="bar-row"><div>10000mAh+</div><div class="track"><div class="fill green" style="width:5%"></div></div><div>5%</div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>备货结论</h4>
+            <p><strong>推荐总公式：</strong><span class="highlight">4000mAh : 6000mAh : 2000mAh : 10000mAh+ = 10 : 6 : 3 : 1</span></p>
+            <p><strong>若只卖三档：</strong>4000mAh : 6000mAh : 2000mAh = 5 : 3 : 2</p>
+            <p><strong>策略说明：</strong>4000mAh/3档 必须深库存；6000mAh/5档 标准配比；10000mAh+ 采取少量多批次补货，做长尾利润。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s6">
+      <div class="slide-head">
+        <div>
+          <h3>六、韩国消费者偏好：包装 VS 性价比</h3>
+          <p>主决策项是性价比，包装是加分项而非第一购买驱动</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="panel">
+            <h4>偏好判断</h4>
+            <div class="ring-wrap">
+              <div class="ring feature">
+                <div class="ring-center">
+                  <div class="big">性价比</div>
+                  <div class="small">主决策因素</div>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-item"><span class="dot" style="background:#111827"></span>性价比：主决策因素（参数+价格）</div>
+                <div class="legend-item"><span class="dot" style="background:#bfdbfe"></span>包装：加分项，不是首要决策因素</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4>三点依据</h4>
+            <ol style="margin:0 0 0 18px;">
+              <li><strong>跑量款以 4000mAh/3档 基础款为主</strong>，说明消费者优先考虑“参数 × 价格”。</li>
+              <li><strong>关键词均价集中在中低至中价区间</strong>，大盘并非礼盒导向消费逻辑。</li>
+              <li><strong>包装溢价只在中高价功能套装中成立</strong>，必须绑定长续航、智能控温或礼赠属性。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel">
+            <h4>人群差异</h4>
+            <table>
+              <tr><th>消费群体</th><th>偏好重点</th><th>建议策略</th></tr>
+              <tr><td>年轻群体</td><td>轻量化、颜值、静音、简约包装</td><td>可做简约高级袋装/抽绳袋</td></tr>
+              <tr><td>中年/户外群体</td><td>续航、风速、耐用、佩戴舒适</td><td>包装朴素即可，重点放在参数和材质说明</td></tr>
+              <tr><td>低价市场</td><td>价格敏感，包装投入回报低</td><td>极简实用包装</td></tr>
+              <tr><td>中高价市场</td><td>接受适度包装溢价，但必须绑定长续航/智能/礼赠属性</td><td>可做质感纸盒 + 收纳袋</td></tr>
+            </table>
+          </div>
+
+          <div class="panel">
+            <h4>包装优化建议</h4>
+            <div class="mini" style="margin-bottom:10px;">
+              <h5>极简实用型</h5>
+              <p>适用于 4000mAh 走量款，控制包装成本，提高价格竞争力。</p>
+            </div>
+            <div class="mini" style="margin-bottom:10px;">
+              <h5>精致质感型</h5>
+              <p>适用于 6000mAh/10000mAh 款，可加收纳袋、纸盒，提升礼赠属性。</p>
+            </div>
+            <div class="mini">
+              <h5>成本控制原则</h5>
+              <p>低价款不建议堆重包装，中高价款才值得做适度包装升级。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s7">
+      <div class="slide-head">
+        <div>
+          <h3>七、市场机会与选品建议</h3>
+          <p>款式、参数、价格带、功能与SKU五个维度的进入判断</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="panel">
+            <h4>市场空白点</h4>
+            <ol style="margin:0 0 0 18px;">
+              <li><strong>₩29,900–₩39,900 中段功能型 4000mAh/3档</strong>：当前市场两端明显，中间卡位空间存在。</li>
+              <li><strong>轻量化长续航款（6000mAh/＜300g）</strong>：长续航供给存在，但轻量化不足。</li>
+              <li><strong>智能调速细分赛道</strong>：已有出现，但尚未主导。</li>
+              <li><strong>参数可视化表达</strong>：若能把实测续航/噪音/风速讲清楚，转化率会更高。</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <h4>三条可立即执行建议</h4>
+            <div class="mini" style="margin-bottom:10px;">
+              <h5>建议 1</h5>
+              <p>先上 4000mAh/3档 走量款，再补 6000mAh/5档 功能升级款，用评价带动自然权重。</p>
+            </div>
+            <div class="mini" style="margin-bottom:10px;">
+              <h5>建议 2</h5>
+              <p>详情页第一屏必须讲清续航、噪音、风速，不要把表达重心放在花哨视觉。</p>
+            </div>
+            <div class="mini">
+              <h5>建议 3</h5>
+              <p>建立 4000mAh 款的动态补货机制，避免核心配置断货拖累广告与自然转化。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <h4>市场竞争度、进入机会、风险点</h4>
+          <table>
+            <tr><th>维度</th><th>判断</th></tr>
+            <tr><td>竞争度</td><td><strong>高</strong>。品牌、白牌、低价、功能款在同场竞争。</td></tr>
+            <tr><td>进入机会</td><td><strong>有机会</strong>。但不能做纯低价同款，必须卡“中价功能带”或轻量化/长续航/智能细分点。</td></tr>
+            <tr><td>风险点</td><td>同质化严重、参数虚标、4000mAh款断货、低价内卷、详情页表达不清。</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s8">
+      <div class="slide-head">
+        <div>
+          <h3>八、最终结论</h3>
+          <p>适合直接用于汇报页或决策页的收束结论</p>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="panel">
+            <h4>一句话结论</h4>
+            <p style="font-size:20px;font-weight:700;line-height:1.5;">
+              韩国 Coupang 腰挂风扇市场当前最值得做的，不是再复制一个极低价基础款，而是做
+              <span class="highlight">“中价位、功能型、参数实、4000mAh 深库存”</span>
+              的双出风口腰挂风扇。
+            </p>
+          </div>
+          <div class="panel">
+            <h4>最优落地路径</h4>
+            <p style="font-size:18px;font-weight:700;line-height:1.6;">
+              4000mAh/3档 基础走量款（₩29,900–₩34,900）<br/>
+              + 6000mAh/5档 功能升级款（₩39,900–₩44,900）<br/>
+              + 少量 10000mAh 高端利润款
+            </p>
+            <p class="small" style="margin-top:10px;">这样既能承接韩国消费者对性价比的核心需求，也能避开纯低价红海。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      数据来源：用户上传类目截图 PDF、参考商品链接可见字段。<br/>
+      页面说明：本版本为极简 PPT 仪表盘风格高级可视化页面，保留原报告全部核心内容与逻辑。
+    </div>
+  </div>
+
+  <a class="top-btn" href="#top">返回顶部</a>
+
+  <script>
+    const links = document.querySelectorAll('.nav a');
+    const secs = [...document.querySelectorAll('.slide, .hero')];
+    function activate(){
+      let current = 's0';
+      secs.forEach(sec=>{
+        const t = sec.getBoundingClientRect().top;
+        if(t <= 120 && sec.id) current = sec.id;
+      });
+      links.forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', activate);
+    activate();
+  </script>
+</body>
+</html>
